@@ -55,6 +55,7 @@ is public.
 - The live site was a near-dormant WordPress (Twenty Seventeen theme). Only the landing page (`/`) was functional and rendered real content (shelter description; latest post from 2013). The secondary WordPress install under `/blog/` returned HTTP 500 and the `/about/` page held only unedited default WordPress placeholder text, so both were dropped (dormant-content precedent).
 - The landing page's Twenty Seventeen theme assets (CSS/JS/fonts/images) are referenced from the apex host and were localized into this repo; zero external asset hosts remain.
 - Broken navigation links to the defunct `/blog/` install (HTTP 500) were neutralized.
+- The 4 files in the WordPress media library (2010 Wine and Whiskers poster, 2011 volunteer photo, and the 2010 and 2011 Chili's flyer PDFs) were copied to `wp-content/uploads/` at their original paths and linked from a "From our archive" section on the home page. The one 2014 visitor comment was left off because it is a personal request with private details.
 - Cloudflare Insights beacon and WordPress oEmbed/feed/XML-RPC artifacts were stripped.
 
 ## CI
