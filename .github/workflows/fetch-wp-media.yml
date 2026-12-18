@@ -1,0 +1,31 @@
+# One-off: copies the 4 WordPress media-library files into the repo, then deletes itself.
+name: Fetch WordPress media (one-off)
+on:
+  push:
+    branches: ['claude/add-wordpress-media']
+permissions:
+  contents: write
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download media files from the live WordPress
+        run: |
+          set -euo pipefail
+          base="https://www.thelastchancesanctuary.com/blog/wp-content/uploads"
+          for f in 2010/06/cat.pdf 2010/10/poster.jpg 2011/05/chili_tlcs.pdf 2011/12/imagejpeg_2-5.jpg; do
+            mkdir -p "wp-content/uploads/$(dirname "$f")"
+            curl -fsSL --retry 3 -A "Mozilla/5.0 (FFC archive copy)" -o "wp-content/uploads/$f" "$base/$f"
+            file "wp-content/uploads/$f"
+            ls -l "wp-content/uploads/$f"
+          done
+          file wp-content/uploads/*/*/* | grep -v -E 'PDF document|JPEG image' && { echo "unexpected file type"; exit 1; } || true
+      - name: Commit files and remove this workflow
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898299+github-actions[bot]@users.noreply.github.com"
+          git rm -q .github/workflows/fetch-wp-media.yml
+          git add wp-content/uploads
+          git commit -m "Add the 4 WordPress media files (poster, volunteer photo, two Chili's flyers)"
+          git push origin HEAD:claude/add-wordpress-media
